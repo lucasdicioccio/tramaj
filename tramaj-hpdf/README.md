@@ -18,7 +18,7 @@ main = do
 ```
 
 `renderPdfToFile path opts node` does all three. `Options` sets the page
-size and margins (`a4` by default), the document's author and subject,
+size and margins (`a4` by default), the document's title and author,
 whether page streams are compressed, and the directory a relative
 `img src` is read from (`optBaseDir`; the CLI uses the template's), a
 directory of Noto Sans fonts to use instead of the bundled ones
@@ -33,6 +33,8 @@ cabal run tramaj-hpdf -- --node node.json out.pdf
 cabal run tramaj-hpdf -- --fonts /usr/share/fonts/truetype/noto template.tramaj context.json out.pdf
 cabal run tramaj-hpdf -- --missing-glyphs error template.tramaj context.json out.pdf
 ```
+
+`--title` and `--author` set the document's metadata.
 
 ## Building: the HPDF fork
 
@@ -104,7 +106,7 @@ template and a JSON context ([`report.pdf`](examples/report/report.pdf)):
 
 ## Factur-X invoices (PDF/A-3b)
 
-With the HPDF fork (below), `optArchive = Just (facturX icc level xml)`
+With the HPDF fork (above), `optArchive = Just (facturX icc level xml)`
 writes the document as PDF/A-3b: XMP metadata, an sRGB output intent, the
 XML attached as `factur-x.xml` (`/AFRelationship /Alternative`) and the
 Factur-X XMP properties at that level (`BASIC`, `EN 16931`…). It needs
@@ -143,7 +145,7 @@ tested, or drawn by another backend, without HPDF.
 
 - `h1`–`h6`: bold headings, 22pt down to 11pt.
 - `p`, `pre`, `blockquote`, `ul`, `ol`, `li`, `hr`: paragraphs, preformatted
-  Courier text, indented quotes, bulleted and numbered lists (a fragment
+  monospaced text (Noto Sans Mono; Courier in the standard 14), indented quotes, bulleted and numbered lists (a fragment
   inside a list, as `map` makes, is looked through), and rules.
 - `strong`/`b`, `em`/`i`, `code`/`kbd`/`samp`, `small`/`sub`/`sup` and the
   other inline tags in `inlineTags` style text within its paragraph; `br`

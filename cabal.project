@@ -1,8 +1,8 @@
 packages: tramaj-hs tramaj-hpdf
 
 -- HPDF fork (branch factur-x): embedded TrueType fonts (subset), Unicode text,
--- PDF/A-3b and associated files (Factur-X); kept in our fork, not
--- proposed upstream (https://github.com/hsyl20/HPDF).
+-- PDF/A-3b and associated files (Factur-X); not on Hackage, proposed
+-- upstream in https://github.com/hsyl20/HPDF/pull/22.
 source-repository-package
   type: git
   location: https://github.com/lucasdicioccio/HPDF.git
