@@ -54,7 +54,7 @@ them.
 <table>
 <tr><th>Host language</th><th>Get the <code>Node</code></th><th>Write the fold</th></tr>
 <tr><td>PureScript</td><td>depend on <code>tramaj-purs</code> directly</td><td>reuse <code>tramaj-halogen</code>, or write your own</td></tr>
-<tr><td>Haskell</td><td>depend on <code>tramaj-hs</code> directly</td><td>write your own — none shipped yet</td></tr>
+<tr><td>Haskell</td><td>depend on <code>tramaj-hs</code> directly</td><td>reuse <code>tramaj-hpdf</code> for PDF; for HTML, write your own</td></tr>
 <tr><td>Rust</td><td>depend on <code>tramaj-rs</code> directly, or shell out to <code>tramaj-cli-rs</code></td><td>write your own — none shipped yet</td></tr>
 <tr><td>JavaScript / TypeScript</td><td>depend on <code>tramaj-js</code> directly, or shell out to <code>tramaj-cli</code></td><td>reuse <code>tramaj-react</code>, or write your own</td></tr>
 <tr><td>Python</td><td>depend on <code>tramaj-py</code> directly, or shell out to <code>python -m tramaj</code></td><td>write your own — none shipped yet</td></tr>
@@ -180,7 +180,7 @@ is the canonical worked example of the whole pipeline —
 for an *interactive* host (a read-only host just passes `const Nothing`
 instead).
 
-## Haskell — the library exists, the fold doesn't yet
+## Haskell — the library exists, an HTML fold doesn't yet
 
 `tramaj-hs` is an independent Haskell port, built on megaparsec and aeson,
 that targets the same grammar as the PureScript `tramaj-purs` and shares its
@@ -191,7 +191,9 @@ Hackage, 0.5.0.0, or as a `source-repository-package` or path dependency), the s
 
 What it does *not* have yet is a `tramaj-halogen` equivalent — no fold to
 Lucid, Blaze, or any other Haskell HTML/UI library ships in this
-repository. A Haskell host gets the parser, the evaluator, and the `Node`
+repository. The one Haskell fold that does ship is
+[`tramaj-hpdf`](/tramaj-hpdf.html), which folds a `Node` into a PDF
+(released as git tags, not on Hackage, and built against an HPDF fork). A Haskell host gets the parser, the evaluator, and the `Node`
 JSON encoding (kept in lockstep with the PureScript `Tramaj.Node`); writing
 the fold to your actual rendering library is on you. The shape to follow is
 `tramaj-halogen`'s: case on `Text`/`Element`/`Fragment`, recurse into

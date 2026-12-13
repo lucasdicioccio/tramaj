@@ -56,8 +56,8 @@ import Tramaj.Node (Node (..), NodeAttribute (..))
 
 -- Styles ---------------------------------------------------------------------
 
--- | The six faces the fold uses, each one of the PDF standard 14 fonts
--- (Helvetica and Courier families) in "Tramaj.Hpdf".
+-- | The six faces the fold uses: Noto Sans and Noto Sans Mono by default, or
+-- the PDF standard 14 fonts (Helvetica and Courier families), in "Tramaj.Hpdf".
 data Face = Regular | Bold | Italic | BoldItalic | Mono | MonoBold
   deriving stock (Eq, Ord, Show, Enum, Bounded)
 

@@ -5,8 +5,9 @@ A small, expression-oriented template language that turns a JSON context into a 
 - **v2** (stable base): documents are ordinary values, HAML-like `.tag(...)` syntax, `@name=expr` bindings, `$path` reads, `a <> b` concat, imports, actions, and a small builtin set.
 - **v3** (frozen, implemented): symbolic values (`?`), constraints (`!`), `Concrete`/`Symbolic` modes, and the `tramaj/symbolic/1` envelope.
 - **v4** (draft but implemented): nominal types, type parameters via imports, canonical type ids, `@x : T = e` annotations, and `!type-constraint(...)`.
+- **v5** (implemented): integers and floats as two types, the optional arithmetic builtins, `sort-by`, `format-number` and `round` (`specs/decisions.md` §18 and §20).
 
-There are two independent implementations that target the same grammar and share a language-neutral conformance corpus.
+There are six independent implementations (PureScript, Haskell, Rust, TypeScript, Python, Go) that target the same grammar and share a language-neutral conformance corpus.
 
 ## Packages
 
@@ -17,6 +18,13 @@ There are two independent implementations that target the same grammar and share
 | `tramaj-cli/` | PureScript | Node CLI: `tramaj-cli [--lib name=path ...] [--mode concrete|symbolic] <template> <context>`. |
 | `playground/` | PureScript | Browser playground with tabs-as-libraries, live AST/render/action-log/symbol/type panels. |
 | `tramaj-hs/` | Haskell | Independent server-side port on megaparsec + aeson. Same five modules. |
+| `tramaj-hpdf/` | Haskell | Folds a `tramaj-hs` `Node` into a PDF with HPDF (bundled Noto Sans, Factur-X invoices), plus a `tramaj-hpdf` CLI. Needs the HPDF fork `cabal.project` pins. |
+| `tramaj-rs/` | Rust | Independent port as a crate. |
+| `tramaj-cli-rs/` | Rust | Standalone CLI over `tramaj-rs`. |
+| `tramaj-js/` | TypeScript | Independent port: parser, evaluator, Node JSON codec, analyses. No DOM. |
+| `tramaj-react/` | TypeScript | `foldToReact`: folds a `tramaj-js` `Node` into React elements. |
+| `tramaj-py/` | Python | Independent port on the standard library alone, plus `python -m tramaj`. |
+| `tramaj-go/` | Go | Independent port as one Go package on the standard library alone, plus a `tramaj-go` CLI. |
 
 ## Authoritative specs
 
@@ -90,7 +98,7 @@ Shared cases live in `corpus/cases/`. Each case contains:
 - `expected.json` — expected output
 - `libs/*.tramaj` — optional libraries
 
-Runners: `tramaj/test/Test/Corpus.purs` and `tramaj-hs/test/unit/Tramaj/CorpusSpec.hs`.
+Runners (one per implementation, listed under *Running* in `corpus/README.md`): `tramaj/test/Test/Corpus.purs`, `tramaj-hs/test/unit/Tramaj/CorpusSpec.hs`, `tramaj-rs/tests/corpus.rs`, `tramaj-js/test/corpus.test.ts`, `tramaj-go/corpus_test.go`, `tramaj-py/tests/test_corpus.py`.
 
 ## Long-term memory
 

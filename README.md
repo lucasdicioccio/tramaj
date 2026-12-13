@@ -101,6 +101,10 @@ what replaced it.
 | [`playground/`](playground) | PureScript | Browser playground — edit a template and a JSON context, see the AST, the rendered HTML, and the actions it dispatches. |
 | [`tramaj-hs/`](tramaj-hs) | Haskell | The same five modules on megaparsec + aeson, for evaluating server-side. No browser runtime. |
 | [`tramaj-hpdf/`](tramaj-hpdf) | Haskell | Folds a `tramaj-hs` `Node` into a PDF with HPDF: headings, paragraphs, lists, `pre`, tables, images, line wrapping and pages, in bundled Noto Sans fonts (OFL) embedded as subsets, so any EU language, Greek and Cyrillic; missing glyphs are shown and reported. Needs the HPDF fork `cabal.project` pins. Factur-X invoices (PDF/A-3b with the CII XML attached). Plus a `tramaj-hpdf` CLI. Released as git tags (`tramaj-hpdf-v0.3.0.0`), not on Hackage. |
+| [`tramaj-rs/`](tramaj-rs) | Rust | The same modules as a crate (`tramaj-rs`), a hand-written port kept in agreement through the corpus. |
+| [`tramaj-cli-rs/`](tramaj-cli-rs) | Rust | A standalone CLI over `tramaj-rs`, the Rust counterpart of `tramaj-cli`. |
+| [`tramaj-js/`](tramaj-js) | TypeScript | The same modules (`@lucasdicioccio/tramaj-js`): parser, evaluator, the Node JSON codec and the analyses. No React, no DOM. |
+| [`tramaj-react/`](tramaj-react) | TypeScript | Folds a `tramaj-js` `Node` into React elements, the React counterpart of `tramaj-halogen`. |
 | [`tramaj-py/`](tramaj-py) | Python | The same modules on the standard library alone, plus a `python -m tramaj` CLI. No dependencies. |
 | [`tramaj-go/`](tramaj-go) | Go | The same modules as one Go package on the standard library alone, plus a `tramaj-go` CLI. No dependencies. |
 
@@ -108,22 +112,23 @@ what replaced it.
 never pulls in Halogen; that is what lets `tramaj-cli` (and any other
 non-browser host) depend on the core alone.
 
-## Two implementations, one grammar
+## Six implementations, one grammar
 
-`tramaj-hs` is a hand-written port, not a shared core behind an FFI. Agreement
-between the two is enforced by a shared, language-neutral corpus at
-[`corpus/`](corpus) — template / context / expected-JSON triples that both
-suites read directly (`tramaj/test/Test/Corpus.purs`,
-`tramaj-hs/test/unit/Tramaj/CorpusSpec.hs`), rather than two hand-maintained
-fixture tables that could drift silently. Both check against the same
+`tramaj-hs`, `tramaj-rs`, `tramaj-js`, `tramaj-py` and `tramaj-go` are
+hand-written ports of the PureScript core, not a shared core behind an FFI.
+Agreement between them is enforced by a shared, language-neutral corpus at
+[`corpus/`](corpus) — template / context / expected-JSON triples that all six
+suites read directly (listed under *Running* in
+[`corpus/README.md`](corpus/README.md)), rather than six hand-maintained
+fixture tables that could drift silently. All of them check against the same
 normative representation ([`specs/node-json.md`](specs/node-json.md)) too, so
 a divergence shows up as a byte mismatch rather than a shrug.
 
 Behavior that is legitimately implementation-specific (error message
 wording, host-only checks) still lives in each suite's own tests.
 
-The port already earned its keep: it caught a divergence that neither side's
-own suite could have. PureScript's `Char` is a UTF-16 code unit, so
+The Haskell port already earned its keep: it caught a divergence that neither
+side's own suite could have. PureScript's `Char` is a UTF-16 code unit, so
 `\u{1F600}` and every other astral escape failed to parse there while parsing
 fine in Haskell.
 
