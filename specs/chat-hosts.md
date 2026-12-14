@@ -317,7 +317,7 @@ provisional and will change once.
   `tramaj-js`** (as `tramaj-react` already is: both at 0.3.0), tagged
   `tramaj-dom-vX.Y.Z` at the same commit as `tramaj-js-vX.Y.Z`. Publishing
   `tramaj-dom` to npm is deferred; when it happens, it goes after
-  `tramaj-js`, like `tramaj-react` (RELEASING.md §4).
+  `tramaj-js`, like `tramaj-react` (RELEASING.md §5).
 
 ---
 

@@ -13,7 +13,7 @@
 # what each remaining step would do (plus non-publishing checks such as
 # `npm pack --dry-run` and `cargo package --list`). Publishing needs the
 # explicit --publish flag AND RELEASE_CONFIRM=yes in the environment.
-# See RELEASING.md for the one-time account/name setup that must be done first.
+# See RELEASING.md (§3 to §5) for the release steps around it.
 #
 # Usage:
 #   scripts/release.sh --set tramaj-js=0.2.0 --set tramaj-react=0.2.0 [options]

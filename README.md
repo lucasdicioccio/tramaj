@@ -316,15 +316,10 @@ Still open:
 
 ## Publishing
 
-The PureScript registry does not support packages in a `subdir`, so
-`tramaj-purs` and `tramaj-halogen` are published from generated copies:
-[purescript-tramaj-purs](https://github.com/lucasdicioccio/purescript-tramaj-purs)
-and [purescript-tramaj-halogen](https://github.com/lucasdicioccio/purescript-tramaj-halogen).
-Bump `publish.version` in `tramaj/spago.yaml` and `tramaj-halogen/spago.yaml`
-(a failed or used version cannot be reused), commit, then run
-`scripts/sync-purs-registry-repos.sh --publish` (with `RELEASE_CONFIRM=yes`)
-and `spago publish` from a clone of each copy repo, `tramaj-purs` first. Needs
-spago 1.0 on Node 22.5+. `tramaj-hs` is on Hackage (`0.5.0.0`).
+Each package is released on its own: crates.io, npm, PyPI, Hackage, the
+PureScript registry, or a git tag (`tramaj-go`, `tramaj-hpdf`).
+[`RELEASING.md`](RELEASING.md) lists where each one is, at which version, and
+the steps of a release.
 
 ## License
 
