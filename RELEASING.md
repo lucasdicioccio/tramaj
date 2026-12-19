@@ -34,6 +34,10 @@ Update the *Latest* column in the release PR, together with the README's
   `tramaj-rs`, `tramaj-cli-rs`, `tramaj-py`, `tramaj-js`, `tramaj-react`,
   `tramaj-go`), but nothing requires it: `tramaj-purs`/`tramaj-halogen` are at
   0.5.0 and `tramaj-hs` at 0.5.0.0 at the same time. Bump only what changed.
+  A version therefore says nothing about the language level: those 0.5
+  releases and the 0.3.0 round implement the same language (README,
+  *Consuming from your own project*). A release that changes the language
+  says which level it brings in its changelog entry.
 - **Tags** are `<package>-v<version>` on the commit the package was
   published from, which is the merge commit of the release PR. `tramaj-go` is
   the exception: `tramaj-go/vX.Y.Z` (§8).

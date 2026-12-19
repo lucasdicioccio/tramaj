@@ -278,6 +278,15 @@ The other ports are on crates.io (`tramaj-rs`, `tramaj-cli-rs` 0.3.0), PyPI
 `@lucasdicioccio/tramaj-js` and `@lucasdicioccio/tramaj-react` are on npm at
 0.2.0; their 0.3.0 is tagged and not yet published.
 
+The version numbers are each package's own and do not name the language.
+`tramaj-purs` 0.5.0, `tramaj-halogen` 0.5.0, `tramaj-hs` 0.5.0.0 and the
+0.3.0 of `tramaj-rs`, `tramaj-cli-rs`, `tramaj` (PyPI), `tramaj-go`,
+`tramaj-js` and `tramaj-react` implement the same language: v5, with the
+`?shape` form and parse errors that point at an unclosed opener. Each passes
+the whole shared corpus, skipping only the cases for the integer range it
+does not have (`int53` or `int64`). The npm 0.2.0 releases are v5 without
+`?shape`.
+
 ## Roadmap to a stable release
 
 No package here has had a stable release yet. The language has gone through
