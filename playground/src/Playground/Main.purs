@@ -249,10 +249,14 @@ initialState =
 @r100 = fold($d, [], (acc, t) => concat($acc, map($d, (u) => sum(product($t, 10), $u))))
 @upto = (n) => filter($r100, (i) => lt($i, $n))
 
--- A 31-bit linear congruential generator, all integer arithmetic: scan
--- threads the state, giving 80 draws per planet, each in 0..999.
-@next = (s) => modulo(sum(product($s, 1103515245), 12345), 2147483648)
-@draws = (seed) => map(scan($upto(80), modulo($seed, 2147483648), (s, k) => $next($s)), (s) => modulo(floor-quotient($s, 65536), 1000))
+-- The Park-Miller generator, all integer arithmetic: s' = 16807 s mod
+-- (2^31 - 1). The state stays in 1..2147483646 and never reaches 0, so
+-- 16807 times it stays well inside the integer range. The seed is folded
+-- into that range and stirred four steps (small seeds start small), then
+-- scan threads the state, giving 80 draws per planet, each in 0..999.
+@next = (s) => modulo(product($s, 16807), 2147483647)
+@start = (seed) => fold($upto(4), sum(modulo($seed, 2147483646), 1), (s, k) => $next($s))
+@draws = (seed) => map(scan($upto(80), $start($seed), (s, k) => $next($s)), (s) => floor-quotient(product($s, 1000), 2147483647))
 -- draw k scaled to lo .. lo + span - 1
 @pick = (rs, k, lo, span) => sum($lo, floor-quotient(product(lookup($rs, $k, 0), $span), 1000))
 
