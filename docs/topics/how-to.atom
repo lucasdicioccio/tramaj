@@ -199,7 +199,7 @@ them.&lt;/p&gt;
 &lt;table&gt;
 &lt;tr&gt;&lt;th&gt;Host language&lt;/th&gt;&lt;th&gt;Get the &lt;code&gt;Node&lt;/code&gt;&lt;/th&gt;&lt;th&gt;Write the fold&lt;/th&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;PureScript&lt;/td&gt;&lt;td&gt;depend on &lt;code&gt;tramaj-purs&lt;/code&gt; directly&lt;/td&gt;&lt;td&gt;reuse &lt;code&gt;tramaj-halogen&lt;/code&gt;, or write your own&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Haskell&lt;/td&gt;&lt;td&gt;depend on &lt;code&gt;tramaj-hs&lt;/code&gt; directly&lt;/td&gt;&lt;td&gt;write your own — none shipped yet&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Haskell&lt;/td&gt;&lt;td&gt;depend on &lt;code&gt;tramaj-hs&lt;/code&gt; directly&lt;/td&gt;&lt;td&gt;reuse &lt;code&gt;tramaj-hpdf&lt;/code&gt; for PDF; for HTML, write your own&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;Rust&lt;/td&gt;&lt;td&gt;depend on &lt;code&gt;tramaj-rs&lt;/code&gt; directly, or shell out to &lt;code&gt;tramaj-cli-rs&lt;/code&gt;&lt;/td&gt;&lt;td&gt;write your own — none shipped yet&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;JavaScript / TypeScript&lt;/td&gt;&lt;td&gt;depend on &lt;code&gt;tramaj-js&lt;/code&gt; directly, or shell out to &lt;code&gt;tramaj-cli&lt;/code&gt;&lt;/td&gt;&lt;td&gt;reuse &lt;code&gt;tramaj-react&lt;/code&gt;, or write your own&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;Python&lt;/td&gt;&lt;td&gt;depend on &lt;code&gt;tramaj-py&lt;/code&gt; directly, or shell out to &lt;code&gt;python -m tramaj&lt;/code&gt;&lt;/td&gt;&lt;td&gt;write your own — none shipped yet&lt;/td&gt;&lt;/tr&gt;
@@ -313,7 +313,7 @@ is the canonical worked example of the whole pipeline —
 &lt;code&gt;dispatchAction&lt;/code&gt;, which turns &lt;code&gt;action(...)&lt;/code&gt; clicks into real Halogen actions
 for an &lt;em&gt;interactive&lt;/em&gt; host (a read-only host just passes &lt;code&gt;const Nothing&lt;/code&gt;
 instead).&lt;/p&gt;
-&lt;h3 id="haskell--the-library-exists-the-fold-doesnt-yet"&gt;Haskell — the library exists, the fold doesn’t yet&lt;/h3&gt;
+&lt;h3 id="haskell--the-library-exists-an-html-fold-doesnt-yet"&gt;Haskell — the library exists, an HTML fold doesn’t yet&lt;/h3&gt;
 &lt;p&gt;&lt;code&gt;tramaj-hs&lt;/code&gt; is an independent Haskell port, built on megaparsec and aeson,
 that targets the same grammar as the PureScript &lt;code&gt;tramaj-purs&lt;/code&gt; and shares its
 conformance corpus. It’s a normal Cabal library exposing &lt;code&gt;Tramaj.Ast&lt;/code&gt;,
@@ -322,7 +322,9 @@ conformance corpus. It’s a normal Cabal library exposing &lt;code&gt;Tramaj.As
 Hackage, 0.5.0.0, or as a &lt;code&gt;source-repository-package&lt;/code&gt; or path dependency), the same way a PureScript host depends on &lt;code&gt;tramaj-purs&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;What it does &lt;em&gt;not&lt;/em&gt; have yet is a &lt;code&gt;tramaj-halogen&lt;/code&gt; equivalent — no fold to
 Lucid, Blaze, or any other Haskell HTML/UI library ships in this
-repository. A Haskell host gets the parser, the evaluator, and the &lt;code&gt;Node&lt;/code&gt;
+repository. The one Haskell fold that does ship is
+&lt;a href="/tramaj/tramaj-hpdf.html"&gt;&lt;code&gt;tramaj-hpdf&lt;/code&gt;&lt;/a&gt;, which folds a &lt;code&gt;Node&lt;/code&gt; into a PDF
+(released as git tags, not on Hackage, and built against an HPDF fork). A Haskell host gets the parser, the evaluator, and the &lt;code&gt;Node&lt;/code&gt;
 JSON encoding (kept in lockstep with the PureScript &lt;code&gt;Tramaj.Node&lt;/code&gt;); writing
 the fold to your actual rendering library is on you. The shape to follow is
 &lt;code&gt;tramaj-halogen&lt;/code&gt;’s: case on &lt;code&gt;Text&lt;/code&gt;/&lt;code&gt;Element&lt;/code&gt;/&lt;code&gt;Fragment&lt;/code&gt;, recurse into
