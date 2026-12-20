@@ -229,6 +229,70 @@ initialState =
         }
       , { name: "planet-demo"
         , source:
+            """-- Buckettium 40. Edit these four values to make a postcard.
+-- Try coral + moons + dunes, or violet + rings + river.
+@name = "BUCKETTIUM   /   40"
+@sky = "jade"       -- jade | coral | violet
+@orbit = "comet"    -- comet | moons | rings
+@land = "sea"       -- sea | dunes | river
+
+@colors = {
+  jade:   {night: "#081830", glow: "#41edb5", shade: "#143951", band: "#25606a"},
+  coral:  {night: "#301730", glow: "#ff9069", shade: "#632f48", band: "#a84d53"},
+  violet: {night: "#130f34", glow: "#b28aff", shade: "#39275c", band: "#655299"}}
+@p = lookup($colors, $sky, $colors.jade)
+@n = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+@rings = eq($orbit, "rings")
+@ring = (arc) => .path(d:$arc, transform:"rotate(-18 216 144)",
+  fill:"none", stroke:"#ffeab2", stroke-width:"7", opacity:"0.8")
+
+-- Draw the sky once. The sea reuses it upside down.
+@scene = .g(
+  .rect(width:"600", height:"240", fill:$p.night),
+  map($n, (i) => .rect(y:str(product(11,$i)), width:"600",
+    height:str(sum(240,product(-11,$i))), fill:$p.glow, opacity:"0.055")),
+  map($n, (i) => .circle(cx:str(modulo(product(137,$i),600)),
+    cy:str(modulo(product(73,$i),165)), r:"1", fill:"#d6fff1")),
+  .circle(cx:"216", cy:"144", r:"91", fill:"#8fffd4", opacity:"0.12"),
+  branch(.g(), $rings, $ring("M86 144 A130 26 0 0 1 346 144")),
+  .circle(cx:"216", cy:"144", r:"83", fill:"#ffeab2"),
+  .path(fill:$p.shade, d:"M183 68 A83 83 0 1 0 298 156 Q280 75 183 68"),
+  .path(fill:$p.band, d:"M135 127 Q185 160 273 111 Q238 152 134 153 M145 186 Q190 202 269 164 Q214 208 154 199"),
+  branch(
+    branch(
+      .g(
+        .path(fill:"#c5ffde", opacity:"0.5", d:"M395 113 L567 23 L409 111 L524 61 L395 119Z"),
+        .path(fill:"#fff6cf", d:"M395 115 L549 36 L396 118Z"),
+        .circle(cx:"396", cy:"116", r:"10", fill:"#ffffda", opacity:"0.23"),
+        .circle(cx:"396", cy:"116", r:"4", fill:"#fffce0")),
+      eq($orbit, "moons"),
+      .g(.circle(cx:"410", cy:"105", r:"23", fill:"#ffeab2"),
+         .circle(cx:"469", cy:"66", r:"9", fill:"#c5ffde"))),
+    $rings, $ring("M86 144 A130 26 0 0 0 346 144")),
+  .path(fill:"#0a2939", d:"M0 192 L68 218 L84 214 L172 240 H0Z M600 172 L534 204 L512 201 L432 232 L361 240 H600Z"))
+
+@sea = .g(
+  .g(transform:"translate(0 420) scale(1 -0.75)", $scene),
+  .rect(y:"240", width:"600", height:"180", fill:"#02172b", opacity:"0.44"),
+  .path(stroke:"#bdffdf", d:"M0 240H600 M176 253h85 M195 258h36 M371 331h52 M386 335h21"),
+  map($n, (i) => .rect(x:str(modulo(product(83,$i),490)), y:str(sum(241,product(7,$i))),
+    width:str(modulo(product(47,$i),110)), height:"2", fill:"#77efd0", opacity:"0.48")))
+@dunes = .g(
+  .rect(y:"240", width:"600", height:"180", fill:$p.band),
+  .path(fill:$p.glow, d:"M0 303 Q140 205 342 278 T600 251 V420 H0Z"),
+  .path(fill:$p.shade, d:"M0 303 Q130 247 277 317 Q465 231 600 282 V420 H0Z"),
+  .path(fill:$p.night, d:"M0 342 Q195 288 361 357 Q500 313 600 325 V420 H0Z"))
+@river = .g($dunes,
+  .path(fill:"#ffeab2", d:"M300 240 Q465 261 301 288 T405 332 Q550 349 358 411 H121 Q475 350 353 342 Q82 308 281 283 Q446 262 300 240"))
+
+.svg(viewBox:"0 0 600 440", width:"100%",
+  $scene,
+  branch(branch($sea, eq($land, "dunes"), $dunes), eq($land, "river"), $river),
+  .path(fill:$p.night, d:"M0 391 Q300 416 600 391 V440 H0Z"),
+  .text(x:"24", y:"426", fill:"#d2ffe7", $name))"""
+        }
+      , { name: "planet-gallery"
+        , source:
             """-- A planet maker: every planet is drawn from a handful of choices and
 -- one whole number, its seed. Edit a planet in @planets below (change a
 -- seed, a palette, a size, rings or moons) and watch that one redraw.
