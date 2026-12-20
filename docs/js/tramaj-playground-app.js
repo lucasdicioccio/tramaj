@@ -35707,7 +35707,7 @@
       return ul([class_("log")])(map37(renderLogEntry)(reverse(state3.actionLog)));
     }
     ;
-    throw new Error("Failed pattern match at Playground.Main (line 902, column 1 - line 902, column 58): " + [state3.constructor.name]);
+    throw new Error("Failed pattern match at Playground.Main (line 966, column 1 - line 966, column 58): " + [state3.constructor.name]);
   };
   var referenceText = `THREE LEADER CHARACTERS
   .    builds a document: .tag(...) an element, .(...) a fragment
@@ -36118,6 +36118,9 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
         source: '-- A millipede per the getmillipede RFC (Vadot, 2015): an optional\n-- comment, a head ("\u255A\u2299 \u2299\u255D") and a body of "\u255A\u2550(\u2588\u2588\u2588)\u2550\u255D" segments, one per\n-- line. In reverse mode the body comes first, then the head with its\n-- mandibles inverted ("\u255D\u2299 \u2299\u255A"), then the comment. Each segment\'s\n-- indentation (the wiggle) and its colour (a hue gradient) are read as\n-- they are from $ctx.millipede.segments. Edit the JSON\n-- context: add segments, change "reverse" to true, rewrite the comment.\n@row="white-space: pre; font-family: monospace; line-height: 1.15; font-size: 1.2rem"\n@segment=(s) =>\n  .div(\n    style: $row,\n    .span("`$s.pad`\u255A\u2550"),\n    .span(style: "color: `$s.color`", "(\u2588\u2588\u2588)"),\n    .span("\u2550\u255D")\n  )\n@head=.div(\n  style: "`$row`; color: `$ctx.millipede.headColor`",\n  "`$ctx.millipede.headPad`\u255A\u2299 \u2299\u255D"\n)\n@reversed-head=.div(\n  style: "`$row`; color: `$ctx.millipede.headColor`",\n  "`$ctx.millipede.reversedHeadPad`\u255D\u2299 \u2299\u255A"\n)\n@comment=.p(style: "font-style: italic", "`$ctx.millipede.comment`")\n.div(\n  branch(\n    .(\n      $comment,\n      $head,\n      map($ctx.millipede.segments, $segment)\n    ),\n    $ctx.millipede.reverse,\n    .(\n      map($ctx.millipede.segments, $segment),\n      $reversed-head,\n      $comment\n    )\n  )\n)'
       }, {
         name: "planet-demo",
+        source: '-- Buckettium 40. Edit these four values to make a postcard.\n-- Try coral + moons + dunes, or violet + rings + river.\n@name = "BUCKETTIUM   /   40"\n@sky = "jade"       -- jade | coral | violet\n@orbit = "comet"    -- comet | moons | rings\n@land = "sea"       -- sea | dunes | river\n\n@colors = {\n  jade:   {night: "#081830", glow: "#41edb5", shade: "#143951", band: "#25606a"},\n  coral:  {night: "#301730", glow: "#ff9069", shade: "#632f48", band: "#a84d53"},\n  violet: {night: "#130f34", glow: "#b28aff", shade: "#39275c", band: "#655299"}}\n@p = lookup($colors, $sky, $colors.jade)\n@n = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]\n@rings = eq($orbit, "rings")\n@ring = (arc) => .path(d:$arc, transform:"rotate(-18 216 144)",\n  fill:"none", stroke:"#ffeab2", stroke-width:"7", opacity:"0.8")\n\n-- Draw the sky once. The sea reuses it upside down.\n@scene = .g(\n  .rect(width:"600", height:"240", fill:$p.night),\n  map($n, (i) => .rect(y:str(product(11,$i)), width:"600",\n    height:str(sum(240,product(-11,$i))), fill:$p.glow, opacity:"0.055")),\n  map($n, (i) => .circle(cx:str(modulo(product(137,$i),600)),\n    cy:str(modulo(product(73,$i),165)), r:"1", fill:"#d6fff1")),\n  .circle(cx:"216", cy:"144", r:"91", fill:"#8fffd4", opacity:"0.12"),\n  branch(.g(), $rings, $ring("M86 144 A130 26 0 0 1 346 144")),\n  .circle(cx:"216", cy:"144", r:"83", fill:"#ffeab2"),\n  .path(fill:$p.shade, d:"M183 68 A83 83 0 1 0 298 156 Q280 75 183 68"),\n  .path(fill:$p.band, d:"M135 127 Q185 160 273 111 Q238 152 134 153 M145 186 Q190 202 269 164 Q214 208 154 199"),\n  branch(\n    branch(\n      .g(\n        .path(fill:"#c5ffde", opacity:"0.5", d:"M395 113 L567 23 L409 111 L524 61 L395 119Z"),\n        .path(fill:"#fff6cf", d:"M395 115 L549 36 L396 118Z"),\n        .circle(cx:"396", cy:"116", r:"10", fill:"#ffffda", opacity:"0.23"),\n        .circle(cx:"396", cy:"116", r:"4", fill:"#fffce0")),\n      eq($orbit, "moons"),\n      .g(.circle(cx:"410", cy:"105", r:"23", fill:"#ffeab2"),\n         .circle(cx:"469", cy:"66", r:"9", fill:"#c5ffde"))),\n    $rings, $ring("M86 144 A130 26 0 0 0 346 144")),\n  .path(fill:"#0a2939", d:"M0 192 L68 218 L84 214 L172 240 H0Z M600 172 L534 204 L512 201 L432 232 L361 240 H600Z"))\n\n@sea = .g(\n  .g(transform:"translate(0 420) scale(1 -0.75)", $scene),\n  .rect(y:"240", width:"600", height:"180", fill:"#02172b", opacity:"0.44"),\n  .path(stroke:"#bdffdf", d:"M0 240H600 M176 253h85 M195 258h36 M371 331h52 M386 335h21"),\n  map($n, (i) => .rect(x:str(modulo(product(83,$i),490)), y:str(sum(241,product(7,$i))),\n    width:str(modulo(product(47,$i),110)), height:"2", fill:"#77efd0", opacity:"0.48")))\n@dunes = .g(\n  .rect(y:"240", width:"600", height:"180", fill:$p.band),\n  .path(fill:$p.glow, d:"M0 303 Q140 205 342 278 T600 251 V420 H0Z"),\n  .path(fill:$p.shade, d:"M0 303 Q130 247 277 317 Q465 231 600 282 V420 H0Z"),\n  .path(fill:$p.night, d:"M0 342 Q195 288 361 357 Q500 313 600 325 V420 H0Z"))\n@river = .g($dunes,\n  .path(fill:"#ffeab2", d:"M300 240 Q465 261 301 288 T405 332 Q550 349 358 411 H121 Q475 350 353 342 Q82 308 281 283 Q446 262 300 240"))\n\n.svg(viewBox:"0 0 600 440", width:"100%",\n  $scene,\n  branch(branch($sea, eq($land, "dunes"), $dunes), eq($land, "river"), $river),\n  .path(fill:$p.night, d:"M0 391 Q300 416 600 391 V440 H0Z"),\n  .text(x:"24", y:"426", fill:"#d2ffe7", $name))'
+      }, {
+        name: "planet-gallery",
         source: '-- A planet maker: every planet is drawn from a handful of choices and\n-- one whole number, its seed. Edit a planet in @planets below (change a\n-- seed, a palette, a size, rings or moons) and watch that one redraw.\n-- Everything not listed (stars, bands, the storm, the ring tilt, where\n-- the moons sit) comes from the seed, so the same seed always draws the\n-- same planet. Nothing here reads the JSON context.\n--   palette: ember | jade | violet | ocean | gold\n--   size: small | medium | large; rings: true | false; moons: 0..3\n@planets = [\n  {name: "Cinder", seed: 9, palette: "ember", size: "large", rings: true, moons: 2},\n  {name: "Verdigris", seed: 2026, palette: "jade", size: "medium", rings: false, moons: 3},\n  {name: "Amethyst", seed: 77, palette: "violet", size: "small", rings: true, moons: 1},\n  {name: "Tidewater", seed: 4242, palette: "ocean", size: "medium", rings: true, moons: 0},\n  {name: "Saffron", seed: 31337, palette: "gold", size: "large", rings: false, moons: 1}]\n\n-- 0..99, and a list of the first n of them\n@d = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n@r100 = fold($d, [], (acc, t) => concat($acc, map($d, (u) => sum(product($t, 10), $u))))\n@upto = (n) => filter($r100, (i) => lt($i, $n))\n\n-- The Park-Miller generator, all integer arithmetic: s\' = 16807 s mod\n-- (2^31 - 1). The state stays in 1..2147483646 and never reaches 0, so\n-- 16807 times it stays well inside the integer range. The seed is folded\n-- into that range and stirred four steps (small seeds start small), then\n-- scan threads the state, giving 80 draws per planet, each in 0..999.\n@next = (s) => modulo(product($s, 16807), 2147483647)\n@start = (seed) => fold($upto(4), sum(modulo($seed, 2147483646), 1), (s, k) => $next($s))\n@draws = (seed) => map(scan($upto(80), $start($seed), (s, k) => $next($s)), (s) => floor-quotient(product($s, 1000), 2147483647))\n-- draw k scaled to lo .. lo + span - 1\n@pick = (rs, k, lo, span) => sum($lo, floor-quotient(product(lookup($rs, $k, 0), $span), 1000))\n\n@palettes = {\n  ember: {shades: ["#E4572E", "#F3A683", "#B23A1E", "#F8D5C2"], ring: "#F6C85F", sky: "#17110F"},\n  jade: {shades: ["#2A9D8F", "#7CC6B6", "#1D6F64", "#CFEDE6"], ring: "#E9D8A6", sky: "#0E1615"},\n  violet: {shades: ["#7E57C2", "#B39DDB", "#5A3A99", "#E3D9F5"], ring: "#90CAF9", sky: "#12101A"},\n  ocean: {shades: ["#3D7CC9", "#8DB6E8", "#285A99", "#D4E4F7"], ring: "#80CBC4", sky: "#0D1219"},\n  gold: {shades: ["#D9A520", "#EDCB6B", "#A87C12", "#F7EBC4"], ring: "#B39DDB", sky: "#13120D"}}\n@radii = {small: 46, medium: 58, large: 70}\n\n-- square root by Newton\'s method (floats), for where the storm may sit\n@sqrt = (v) => fold($upto(12), branch(1.0, gt($v, 1.0), $v), (x, k) => product(0.5, sum($x, quotient($v, $x))))\n\n-- everything one planet\'s drawing needs, computed once\n@geo = (p, idx, rs, R) => {p, rs, R,\n  uid: "pl`$idx`-`$p.seed`",\n  pal: lookup($palettes, $p.palette, $palettes.violet),\n  nb: $pick($rs, 0, 6, 6),\n  tilt: $pick($rs, 1, -24, 48),\n  rx: floor-quotient(product($R, 7), 4),\n  ry: floor-quotient(product($R, 2), 5),\n  sy: $pick($rs, 5, negate(floor-quotient($R, 2)), $R)}\n\n-- the ring is two half-ellipses: the back half before the planet, the\n-- front half after it, so the planet sits inside the ring\n@ringpath = ({rx, ry}, front) => branch("M -`$rx` 0 A `$rx` `$ry` 0 0 1 `$rx` 0", $front, "M `$rx` 0 A `$rx` `$ry` 0 0 1 -`$rx` 0")\n@ring = (g, front) => .g(transform: "rotate(`$g.tilt`)",\n  .path(d: $ringpath($g, $front), fill: "none", stroke: $g.pal.ring, stroke-width: "7", stroke-opacity: "0.55"),\n  .path(d: $ringpath($g, $front), fill: "none", stroke: $g.pal.ring, stroke-width: "2", stroke-opacity: "0.9", transform: "scale(1.12)"))\n@star = ({rs}, k) => .circle(cx: "`$pick($rs, sum(10, $k), 0, 260)`", cy: "`$pick($rs, sum(40, $k), 0, 235)`",\n  r: branch("0.7", eq(modulo($k, 7), 0), "1.4"), fill: "#F8FAFC", opacity: "0.`$pick($rs, sum(11, $k), 3, 6)`")\n@band = ({rs, R, nb, pal}, i) => .rect(x: "-`$R`", y: "`sum(negate($R), product($i, floor-quotient(product(2, $R), $nb)), $pick($rs, sum(2, $i), -3, 6))`",\n  width: "`product(2, $R)`", height: "`sum(floor-quotient(product(2, $R), $nb), $pick($rs, sum(20, $i), -2, 8))`",\n  fill: lookup($pal.shades, modulo(sum($i, $pick($rs, 3, 0, 4)), 4), "#888888"), opacity: "0.85")\n-- the storm sits inside the limb: |x| < sqrt(R^2 - y^2) / 2\n@halfchord = ({R, sy}) => round($sqrt(real(sum(product($R, $R), negate(product($sy, $sy))))))\n@storm = (g) => .ellipse(cx: "`$pick($g.rs, 6, negate(floor-quotient($halfchord($g), 2)), $halfchord($g))`", cy: "`$g.sy`",\n  rx: "`$pick($g.rs, 8, 7, 9)`", ry: "`$pick($g.rs, 9, 4, 4)`",\n  fill: lookup($g.pal.shades, 2, "#555555"), stroke: lookup($g.pal.shades, 3, "#FFFFFF"), stroke-width: "1.5")\n@spots = [[-98, -78], [96, -70], [100, 62], [-96, 58], [-20, -96]]\n@moonat = ({rs}, m) => lookup($spots, modulo(sum($m, $pick($rs, 7, 0, 5)), 5), [90, 90])\n@moon = (g, m) => .g(transform: "translate(`lookup($moonat($g, $m), 0, 0)` `lookup($moonat($g, $m), 1, 0)`)",\n  .circle(r: "`$pick($g.rs, sum(30, $m), 5, 8)`", fill: lookup($g.pal.shades, 3, "#FFFFFF")),\n  .circle(r: "`$pick($g.rs, sum(30, $m), 5, 8)`", fill: "url(#sh-`$g.uid`)"))\n-- ids in <defs> are page-wide, so each planet\'s carry its index and seed\n@draw = (g) => .svg(xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 260 260", style: "width: 100%; display: block; border-radius: 12px;",\n  .defs(\n    .clipPath(id: "cl-`$g.uid`", .circle(r: "`$g.R`")),\n    .radialGradient(id: "sh-`$g.uid`", cx: "0.35", cy: "0.3", r: "0.75",\n      .stop(offset: "0", stop-color: "#FFFFFF", stop-opacity: "0.35"),\n      .stop(offset: "0.45", stop-color: "#FFFFFF", stop-opacity: "0"),\n      .stop(offset: "1", stop-color: "#000000", stop-opacity: "0.6"))),\n  .rect(width: "260", height: "260", fill: $g.pal.sky),\n  map($upto(28), (k) => $star($g, $k)),\n  .g(transform: "translate(130 118)",\n    branch(.g(), $g.p.rings, $ring($g, false)),\n    .circle(r: "`$g.R`", fill: lookup($g.pal.shades, 0, "#888888")),\n    .g(clip-path: "url(#cl-`$g.uid`)", map($upto($g.nb), (i) => $band($g, $i)), $storm($g)),\n    .circle(r: "`$g.R`", fill: "url(#sh-`$g.uid`)"),\n    branch(.g(), $g.p.rings, $ring($g, true)),\n    map($upto($g.p.moons), (m) => $moon($g, $m))),\n  .text(x: "130", y: "246", text-anchor: "middle", fill: "#F8FAFC", font-family: "system-ui, sans-serif", font-size: "15", font-weight: "600", $g.p.name))\n@planet = (p, idx) => $draw($geo($p, $idx, $draws($p.seed), lookup($radii, $p.size, 58)))\n\n.div(style: "display: flex; flex-wrap: wrap; gap: 12px;",\n  map($upto(cardinality($planets)), (i) => .div(style: "flex: 1 1 200px; max-width: 260px;", $planet(lookup($planets, $i, {}), $i))))'
       }, {
         name: "destructuring-demo",
@@ -36348,7 +36351,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
         });
       }
       ;
-      throw new Error("Failed pattern match at Playground.Main (line 528, column 16 - line 547, column 51): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Playground.Main (line 592, column 16 - line 611, column 51): " + [v.constructor.name]);
     };
   })();
   var dispatchAction = function(_event) {
@@ -36402,7 +36405,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
             });
           }
           ;
-          throw new Error("Failed pattern match at Playground.Main (line 816, column 41 - line 818, column 106): " + [v32.constructor.name]);
+          throw new Error("Failed pattern match at Playground.Main (line 880, column 41 - line 882, column 106): " + [v32.constructor.name]);
         }
         ;
         if (v22 instanceof Just && (v22.value0 === "expression" && v12 instanceof Just)) {
@@ -36418,7 +36421,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
         return new Left('Malformed symbolic envelope: missing "kind"/"root"');
       }
       ;
-      throw new Error("Failed pattern match at Playground.Main (line 806, column 29 - line 820, column 80): " + [v3.constructor.name]);
+      throw new Error("Failed pattern match at Playground.Main (line 870, column 29 - line 884, column 80): " + [v3.constructor.name]);
     };
     var v = jsonParser(state3.jsonInput);
     if (v instanceof Left) {
@@ -36460,7 +36463,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
             });
           }
           ;
-          throw new Error("Failed pattern match at Playground.Main (line 796, column 23 - line 799, column 134): " + [v2.constructor.name]);
+          throw new Error("Failed pattern match at Playground.Main (line 860, column 23 - line 863, column 134): " + [v2.constructor.name]);
         }
         ;
         if (state3.mode instanceof Symbolic) {
@@ -36473,16 +36476,16 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
             return decodeEnvelope(v2.value0);
           }
           ;
-          throw new Error("Failed pattern match at Playground.Main (line 800, column 23 - line 802, column 54): " + [v2.constructor.name]);
+          throw new Error("Failed pattern match at Playground.Main (line 864, column 23 - line 866, column 54): " + [v2.constructor.name]);
         }
         ;
-        throw new Error("Failed pattern match at Playground.Main (line 795, column 26 - line 802, column 54): " + [state3.mode.constructor.name]);
+        throw new Error("Failed pattern match at Playground.Main (line 859, column 26 - line 866, column 54): " + [state3.mode.constructor.name]);
       }
       ;
-      throw new Error("Failed pattern match at Playground.Main (line 793, column 7 - line 802, column 54): " + [v1.constructor.name]);
+      throw new Error("Failed pattern match at Playground.Main (line 857, column 7 - line 866, column 54): " + [v1.constructor.name]);
     }
     ;
-    throw new Error("Failed pattern match at Playground.Main (line 786, column 23 - line 802, column 54): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Playground.Main (line 850, column 23 - line 866, column 54): " + [v.constructor.name]);
   };
   var kindHint = function(state3) {
     return p([class_("hint")])([text5((function() {
@@ -36499,7 +36502,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
         return "A program's kind follows from its root: write .tag(...) or .(...) for a document, anything else for a plain value.";
       }
       ;
-      throw new Error("Failed pattern match at Playground.Main (line 737, column 15 - line 743, column 127): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Playground.Main (line 801, column 15 - line 807, column 127): " + [v.constructor.name]);
     })())]);
   };
   var renderAst = function(state3) {
@@ -36516,7 +36519,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
       return pre([class_("ref")])([text5(stringifyWithIndent2(2)(v.value0.output.value0))]);
     }
     ;
-    throw new Error("Failed pattern match at Playground.Main (line 868, column 19 - line 871, column 125): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Playground.Main (line 932, column 19 - line 935, column 125): " + [v.constructor.name]);
   };
   var renderConstraints = function(state3) {
     var v = computeResult(state3);
@@ -36528,7 +36531,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
       return renderConstraintTable(v.value0.constraints);
     }
     ;
-    throw new Error("Failed pattern match at Playground.Main (line 879, column 27 - line 881, column 61): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Playground.Main (line 943, column 27 - line 945, column 61): " + [v.constructor.name]);
   };
   var renderOutput2 = function(state3) {
     var v = computeResult(state3);
@@ -36549,7 +36552,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
       return [pre([class_("ref")])([code_([text5(stringifyWithIndent2(2)(v.value0.output.value0))])])];
     }
     ;
-    throw new Error("Failed pattern match at Playground.Main (line 826, column 22 - line 843, column 6): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Playground.Main (line 890, column 22 - line 907, column 6): " + [v.constructor.name]);
   };
   var renderSymbols = function(state3) {
     var v = computeResult(state3);
@@ -36561,7 +36564,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
       return renderSymbolTable(v.value0.symbols);
     }
     ;
-    throw new Error("Failed pattern match at Playground.Main (line 874, column 23 - line 876, column 49): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Playground.Main (line 938, column 23 - line 940, column 49): " + [v.constructor.name]);
   };
   var renderTypeConstraints = function(state3) {
     var v = computeResult(state3);
@@ -36573,7 +36576,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
       return renderTypeConstraintTable(v.value0.typeConstraints);
     }
     ;
-    throw new Error("Failed pattern match at Playground.Main (line 889, column 31 - line 891, column 73): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Playground.Main (line 953, column 31 - line 955, column 73): " + [v.constructor.name]);
   };
   var renderTypes = function(state3) {
     var v = computeResult(state3);
@@ -36585,7 +36588,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
       return renderTypesTable(v.value0.types);
     }
     ;
-    throw new Error("Failed pattern match at Playground.Main (line 884, column 21 - line 886, column 44): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Playground.Main (line 948, column 21 - line 950, column 44): " + [v.constructor.name]);
   };
   var renderProgramCard = function(state3) {
     var v = parseProgram(activeTabOf(state3).source);
@@ -36608,7 +36611,7 @@ Full reference: specs/reference.md. Output format: specs/node-json.md.`;
       })()))]);
     }
     ;
-    throw new Error("Failed pattern match at Playground.Main (line 851, column 27 - line 865, column 10): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Playground.Main (line 915, column 27 - line 929, column 10): " + [v.constructor.name]);
   };
   var render = function(state3) {
     return div2([class_("wrap")])([h1_([text5("tramaj playground")]), p([class_("hint")])([text5("Renders a tramaj template against a JSON context, entirely in the browser. See specs/reference.md for the full language; the reference below is the short version.")]), details([class_("card")])([summary_([text5("Language reference")]), pre([class_("ref")])([text5(referenceText)])]), div2([class_("cols")])([div2([class_("card")])([div2([class_("row")])([h2_([text5("Template")])]), renderTabBar(state3), p([class_("hint")])([text5("Every tab is available to import(...) by its name, including the active one \u2014 switch tabs above to edit a library.")]), kindHint(state3), textarea([class_("input"), rows4(16), spellcheck2(false), value14(activeTabOf(state3).source), onValueInput(SetTabSource.create(state3.activeTab))])]), div2([class_("card")])([div2([class_("row")])([h2_([text5("JSON context")]), label_([input2([type_19(InputCheckbox.value), checked2(eq14(state3.mode)(Symbolic.value)), onChecked(function(checked3) {
