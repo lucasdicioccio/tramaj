@@ -17,7 +17,7 @@ The implementations and how they relate: one specification and corpus, six indep
 <table>
 <tr><th>Host language</th><th>Get the <code>Node</code></th><th>Write the fold</th></tr>
 <tr><td>PureScript</td><td>depend on <code>tramaj-purs</code> directly</td><td>reuse <code>tramaj-halogen</code>, or write your own</td></tr>
-<tr><td>Haskell</td><td>depend on <code>tramaj-hs</code> directly</td><td>write your own — none shipped yet</td></tr>
+<tr><td>Haskell</td><td>depend on <code>tramaj-hs</code> directly</td><td>reuse <code>tramaj-hpdf</code> for PDF; for HTML, write your own</td></tr>
 <tr><td>Rust</td><td>depend on <code>tramaj-rs</code> directly, or shell out to <code>tramaj-cli-rs</code></td><td>write your own — none shipped yet</td></tr>
 <tr><td>JavaScript / TypeScript</td><td>depend on <code>tramaj-js</code> directly, or shell out to <code>tramaj-cli</code></td><td>reuse <code>tramaj-react</code>, or write your own</td></tr>
 <tr><td>Python</td><td>depend on <code>tramaj-py</code> directly, or shell out to <code>python -m tramaj</code></td><td>write your own — none shipped yet</td></tr>
@@ -90,11 +90,11 @@ The first argument is a `dispatch` function: event type, action key, and JSON pa
 
 [`playground/src/Playground/Main.purs`](https://github.com/lucasdicioccio/tramaj/blob/main/playground/src/Playground/Main.purs ) is the canonical worked example of the whole pipeline — `Tramaj.Parser` → `Tramaj.Eval` → `Tramaj.Halogen.foldToHalogen` — including `dispatchAction`, which turns `action(...)` clicks into real Halogen actions for an _interactive_ host (a read-only host just passes `const Nothing` instead).
 
-## Haskell — the library exists, the fold doesn't yet
+## Haskell — the library exists, an HTML fold doesn't yet
 
 `tramaj-hs` is an independent Haskell port, built on megaparsec and aeson, that targets the same grammar as the PureScript `tramaj-purs` and shares its conformance corpus. It's a normal Cabal library exposing `Tramaj.Ast`, `Tramaj.Parser`, `Tramaj.Eval`, `Tramaj.Node`, `Tramaj.Json`, `Tramaj.Analysis`, and `Tramaj.Types` — so a Haskell host can depend on it directly (from Hackage, 0.5.0.0, or as a `source-repository-package` or path dependency), the same way a PureScript host depends on `tramaj-purs`.
 
-What it does _not_ have yet is a `tramaj-halogen` equivalent — no fold to Lucid, Blaze, or any other Haskell HTML/UI library ships in this repository. A Haskell host gets the parser, the evaluator, and the `Node` JSON encoding (kept in lockstep with the PureScript `Tramaj.Node`); writing the fold to your actual rendering library is on you. The shape to follow is `tramaj-halogen`'s: case on `Text`/`Element`/`Fragment`, recurse into children, and decide what an `action(...)` payload means in your host.
+What it does _not_ have yet is a `tramaj-halogen` equivalent — no fold to Lucid, Blaze, or any other Haskell HTML/UI library ships in this repository. The one Haskell fold that does ship is [`tramaj-hpdf`](/tramaj-hpdf.html ), which folds a `Node` into a PDF (released as git tags, not on Hackage, and built against an HPDF fork). A Haskell host gets the parser, the evaluator, and the `Node` JSON encoding (kept in lockstep with the PureScript `Tramaj.Node`); writing the fold to your actual rendering library is on you. The shape to follow is `tramaj-halogen`'s: case on `Text`/`Element`/`Fragment`, recurse into children, and decide what an `action(...)` payload means in your host.
 
 The evaluator takes and returns `Tramaj.Json.Json`, a JSON value with separate `JInt` and `JFloat` constructors, where it used to take `Data.Aeson.Value`. `jsonParser` reads JSON text and types each number by its text; `stringify` writes it back. `fromAeson` and `toAeson` bridge to aeson, with a loss: aeson has already forgotten whether a number was written `3` or `3.0`, so `fromAeson` makes every whole number that fits 64 bits an integer. Integers cover the signed 64-bit range here, wider than the PureScript implementation's. Arithmetic is off in `runProgram` and on with `runProgramWith defaultOptions {optArithmetic = True}`.
 
