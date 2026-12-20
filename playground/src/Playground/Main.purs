@@ -227,6 +227,104 @@ initialState =
   )
 )"""
         }
+      , { name: "planet-demo"
+        , source:
+            """-- A planet maker: every planet is drawn from a handful of choices and
+-- one whole number, its seed. Edit a planet in @planets below (change a
+-- seed, a palette, a size, rings or moons) and watch that one redraw.
+-- Everything not listed (stars, bands, the storm, the ring tilt, where
+-- the moons sit) comes from the seed, so the same seed always draws the
+-- same planet. Nothing here reads the JSON context.
+--   palette: ember | jade | violet | ocean | gold
+--   size: small | medium | large; rings: true | false; moons: 0..3
+@planets = [
+  {name: "Cinder", seed: 9, palette: "ember", size: "large", rings: true, moons: 2},
+  {name: "Verdigris", seed: 2026, palette: "jade", size: "medium", rings: false, moons: 3},
+  {name: "Amethyst", seed: 77, palette: "violet", size: "small", rings: true, moons: 1},
+  {name: "Tidewater", seed: 4242, palette: "ocean", size: "medium", rings: true, moons: 0},
+  {name: "Saffron", seed: 31337, palette: "gold", size: "large", rings: false, moons: 1}]
+
+-- 0..99, and a list of the first n of them
+@d = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+@r100 = fold($d, [], (acc, t) => concat($acc, map($d, (u) => sum(product($t, 10), $u))))
+@upto = (n) => filter($r100, (i) => lt($i, $n))
+
+-- The Park-Miller generator, all integer arithmetic: s' = 16807 s mod
+-- (2^31 - 1). The state stays in 1..2147483646 and never reaches 0, so
+-- 16807 times it stays well inside the integer range. The seed is folded
+-- into that range and stirred four steps (small seeds start small), then
+-- scan threads the state, giving 80 draws per planet, each in 0..999.
+@next = (s) => modulo(product($s, 16807), 2147483647)
+@start = (seed) => fold($upto(4), sum(modulo($seed, 2147483646), 1), (s, k) => $next($s))
+@draws = (seed) => map(scan($upto(80), $start($seed), (s, k) => $next($s)), (s) => floor-quotient(product($s, 1000), 2147483647))
+-- draw k scaled to lo .. lo + span - 1
+@pick = (rs, k, lo, span) => sum($lo, floor-quotient(product(lookup($rs, $k, 0), $span), 1000))
+
+@palettes = {
+  ember: {shades: ["#E4572E", "#F3A683", "#B23A1E", "#F8D5C2"], ring: "#F6C85F", sky: "#17110F"},
+  jade: {shades: ["#2A9D8F", "#7CC6B6", "#1D6F64", "#CFEDE6"], ring: "#E9D8A6", sky: "#0E1615"},
+  violet: {shades: ["#7E57C2", "#B39DDB", "#5A3A99", "#E3D9F5"], ring: "#90CAF9", sky: "#12101A"},
+  ocean: {shades: ["#3D7CC9", "#8DB6E8", "#285A99", "#D4E4F7"], ring: "#80CBC4", sky: "#0D1219"},
+  gold: {shades: ["#D9A520", "#EDCB6B", "#A87C12", "#F7EBC4"], ring: "#B39DDB", sky: "#13120D"}}
+@radii = {small: 46, medium: 58, large: 70}
+
+-- square root by Newton's method (floats), for where the storm may sit
+@sqrt = (v) => fold($upto(12), branch(1.0, gt($v, 1.0), $v), (x, k) => product(0.5, sum($x, quotient($v, $x))))
+
+-- everything one planet's drawing needs, computed once
+@geo = (p, idx, rs, R) => {p, rs, R,
+  uid: "pl`$idx`-`$p.seed`",
+  pal: lookup($palettes, $p.palette, $palettes.violet),
+  nb: $pick($rs, 0, 6, 6),
+  tilt: $pick($rs, 1, -24, 48),
+  rx: floor-quotient(product($R, 7), 4),
+  ry: floor-quotient(product($R, 2), 5),
+  sy: $pick($rs, 5, negate(floor-quotient($R, 2)), $R)}
+
+-- the ring is two half-ellipses: the back half before the planet, the
+-- front half after it, so the planet sits inside the ring
+@ringpath = ({rx, ry}, front) => branch("M -`$rx` 0 A `$rx` `$ry` 0 0 1 `$rx` 0", $front, "M `$rx` 0 A `$rx` `$ry` 0 0 1 -`$rx` 0")
+@ring = (g, front) => .g(transform: "rotate(`$g.tilt`)",
+  .path(d: $ringpath($g, $front), fill: "none", stroke: $g.pal.ring, stroke-width: "7", stroke-opacity: "0.55"),
+  .path(d: $ringpath($g, $front), fill: "none", stroke: $g.pal.ring, stroke-width: "2", stroke-opacity: "0.9", transform: "scale(1.12)"))
+@star = ({rs}, k) => .circle(cx: "`$pick($rs, sum(10, $k), 0, 260)`", cy: "`$pick($rs, sum(40, $k), 0, 235)`",
+  r: branch("0.7", eq(modulo($k, 7), 0), "1.4"), fill: "#F8FAFC", opacity: "0.`$pick($rs, sum(11, $k), 3, 6)`")
+@band = ({rs, R, nb, pal}, i) => .rect(x: "-`$R`", y: "`sum(negate($R), product($i, floor-quotient(product(2, $R), $nb)), $pick($rs, sum(2, $i), -3, 6))`",
+  width: "`product(2, $R)`", height: "`sum(floor-quotient(product(2, $R), $nb), $pick($rs, sum(20, $i), -2, 8))`",
+  fill: lookup($pal.shades, modulo(sum($i, $pick($rs, 3, 0, 4)), 4), "#888888"), opacity: "0.85")
+-- the storm sits inside the limb: |x| < sqrt(R^2 - y^2) / 2
+@halfchord = ({R, sy}) => round($sqrt(real(sum(product($R, $R), negate(product($sy, $sy))))))
+@storm = (g) => .ellipse(cx: "`$pick($g.rs, 6, negate(floor-quotient($halfchord($g), 2)), $halfchord($g))`", cy: "`$g.sy`",
+  rx: "`$pick($g.rs, 8, 7, 9)`", ry: "`$pick($g.rs, 9, 4, 4)`",
+  fill: lookup($g.pal.shades, 2, "#555555"), stroke: lookup($g.pal.shades, 3, "#FFFFFF"), stroke-width: "1.5")
+@spots = [[-98, -78], [96, -70], [100, 62], [-96, 58], [-20, -96]]
+@moonat = ({rs}, m) => lookup($spots, modulo(sum($m, $pick($rs, 7, 0, 5)), 5), [90, 90])
+@moon = (g, m) => .g(transform: "translate(`lookup($moonat($g, $m), 0, 0)` `lookup($moonat($g, $m), 1, 0)`)",
+  .circle(r: "`$pick($g.rs, sum(30, $m), 5, 8)`", fill: lookup($g.pal.shades, 3, "#FFFFFF")),
+  .circle(r: "`$pick($g.rs, sum(30, $m), 5, 8)`", fill: "url(#sh-`$g.uid`)"))
+-- ids in <defs> are page-wide, so each planet's carry its index and seed
+@draw = (g) => .svg(xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 260 260", style: "width: 100%; display: block; border-radius: 12px;",
+  .defs(
+    .clipPath(id: "cl-`$g.uid`", .circle(r: "`$g.R`")),
+    .radialGradient(id: "sh-`$g.uid`", cx: "0.35", cy: "0.3", r: "0.75",
+      .stop(offset: "0", stop-color: "#FFFFFF", stop-opacity: "0.35"),
+      .stop(offset: "0.45", stop-color: "#FFFFFF", stop-opacity: "0"),
+      .stop(offset: "1", stop-color: "#000000", stop-opacity: "0.6"))),
+  .rect(width: "260", height: "260", fill: $g.pal.sky),
+  map($upto(28), (k) => $star($g, $k)),
+  .g(transform: "translate(130 118)",
+    branch(.g(), $g.p.rings, $ring($g, false)),
+    .circle(r: "`$g.R`", fill: lookup($g.pal.shades, 0, "#888888")),
+    .g(clip-path: "url(#cl-`$g.uid`)", map($upto($g.nb), (i) => $band($g, $i)), $storm($g)),
+    .circle(r: "`$g.R`", fill: "url(#sh-`$g.uid`)"),
+    branch(.g(), $g.p.rings, $ring($g, true)),
+    map($upto($g.p.moons), (m) => $moon($g, $m))),
+  .text(x: "130", y: "246", text-anchor: "middle", fill: "#F8FAFC", font-family: "system-ui, sans-serif", font-size: "15", font-weight: "600", $g.p.name))
+@planet = (p, idx) => $draw($geo($p, $idx, $draws($p.seed), lookup($radii, $p.size, 58)))
+
+.div(style: "display: flex; flex-wrap: wrap; gap: 12px;",
+  map($upto(cardinality($planets)), (i) => .div(style: "flex: 1 1 200px; max-width: 260px;", $planet(lookup($planets, $i, {}), $i))))"""
+        }
       , { name: "destructuring-demo"
         , source:
             """-- Object binding patterns: an @-binding or a lambda parameter may
