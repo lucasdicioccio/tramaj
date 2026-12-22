@@ -46,9 +46,10 @@ Update the *Latest* column in the release PR, together with the README's
   `tramaj-purs` before `tramaj-halogen`. A dependent names the released
   version of its dependency (`tramaj-rs = { path = ..., version = "X.Y.Z" }`,
   `"@lucasdicioccio/tramaj-js": "^X.Y.Z"`), not only a path.
-- **Changelogs:** every package has `website/src/changelog-<package>.cmark`
-  (`changelog-tramaj.cmark` for `tramaj-purs`); `tramaj-hs`, `tramaj-hpdf`
-  and `tramaj-go` also have a `CHANGELOG.md` in their directory. The release
+- **Changelogs:** every package but `tramaj-hpdf` has
+  `website/src/changelog-<package>.cmark` (`changelog-tramaj.cmark` for
+  `tramaj-purs`); `tramaj-hs` and `tramaj-go` also have a `CHANGELOG.md` in
+  their directory, and `tramaj-hpdf` has only its `CHANGELOG.md`. The release
   PR turns the "(next)" entry into a dated one and says which registry the
   release is on.
 
