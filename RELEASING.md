@@ -184,12 +184,14 @@ release.
 ## 9. `tramaj-hpdf`: git tags, not Hackage
 
 `tramaj-hpdf` needs the HPDF fork that `cabal.project` pins
-(https://github.com/lucasdicioccio/HPDF, proposed upstream in
-https://github.com/hsyl20/HPDF/pull/22). A Hackage package can't depend on a
-fork, so until those changes are in an HPDF release on Hackage, **the
-release is the git tag**: consumers pin it with a
-`source-repository-package` stanza and copy the HPDF stanza from this
-repository's `cabal.project` (`tramaj-hpdf/README.md`, *Releases*).
+(https://github.com/lucasdicioccio/HPDF). Its changes were merged upstream on
+2026-11-25, with fixes, in https://github.com/hsyl20/HPDF/pull/26 (which
+replaced https://github.com/hsyl20/HPDF/pull/22), but no HPDF release on
+Hackage has them yet: the latest, 1.8, is older. A Hackage package can't
+depend on a fork, so until such a release, **the release is the git tag**:
+consumers pin it with a `source-repository-package` stanza and copy the HPDF
+stanza from this repository's `cabal.project` (`tramaj-hpdf/README.md`,
+*Releases*).
 
 1. In the release PR: bump `version` in `tramaj-hpdf/tramaj-hpdf.cabal`
    (four components, like `tramaj-hs`), add the `tramaj-hpdf/CHANGELOG.md`
@@ -210,7 +212,9 @@ repository's `cabal.project` (`tramaj-hpdf/README.md`, *Releases*).
 - **Don't move a pushed tag.** Consumers pin it; a fix is a new version.
 - No credentials beyond push rights on the repository.
 - When an HPDF release on Hackage has what `tramaj-hpdf` needs, drop the
-  fork pin and release `tramaj-hpdf` on Hackage like `tramaj-hs` (§7).
+  fork pin and release `tramaj-hpdf` on Hackage like `tramaj-hs` (§7). The
+  merged API is not the fork's: `renderPdfE`, `renderPdfTE` and `buildPdfE`
+  replace `pdfByteStringE`, which `Tramaj.Hpdf` calls.
 
 ## Credentials
 
