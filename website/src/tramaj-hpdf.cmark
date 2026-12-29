@@ -144,8 +144,10 @@ has no PDF/A output. A fold that prints invoices in any EU language needed
 four changes. They are on two branches of a fork,
 [`lucasdicioccio/HPDF`](https://github.com/lucasdicioccio/HPDF):
 `unicode-truetype` (the fonts) and `factur-x` (PDF/A-3 and attached files,
-built on the first), and they are proposed upstream in
-[hsyl20/HPDF#22](https://github.com/hsyl20/HPDF/pull/22). Output with the
+built on the first). They have since been merged upstream, with fixes, in
+[hsyl20/HPDF#26](https://github.com/hsyl20/HPDF/pull/26); the snippets below
+use the fork's API, where `pdfByteStringE` is what upstream replaced with
+`renderPdfE`, `renderPdfTE` and `buildPdfE`. Output with the
 standard 14 and Type 1 fonts is unchanged: the library's demo PDF comes out
 byte-identical.
 
@@ -315,10 +317,10 @@ scripts, font fallback, and CFF-flavoured OpenType fonts.
 ## Status
 
 `tramaj-hpdf` is released as a git tag, `tramaj-hpdf-v0.3.0.0`. It is not on
-Hackage: it depends on the HPDF changes above, which for now live only in
-the fork, and Hackage packages cannot depend on a fork. The repository's
-`cabal.project` pins the fork by commit, so a clean checkout builds as is.
-To depend on it, pin the tag and copy the HPDF stanza from tramaj's
+Hackage: it depends on the HPDF changes above, which are merged upstream but
+not in an HPDF release yet, and Hackage packages cannot depend on a fork. The
+repository's `cabal.project` pins the fork by commit, so a clean checkout
+builds as is. To depend on it, pin the tag and copy the HPDF stanza from tramaj's
 `cabal.project`:
 
 ```text

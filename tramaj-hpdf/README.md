@@ -42,8 +42,10 @@ Embedding TrueType fonts needs an HPDF fork,
 https://github.com/lucasdicioccio/HPDF (branch `factur-x`, built on
 `unicode-truetype`), which loads TrueType fonts and embeds them as
 Type0/CIDFontType2 with Identity-H, a `ToUnicode` CMap and subsetting, and
-writes PDF/A-3b with associated files. It is not on Hackage; the changes are proposed
-upstream in https://github.com/hsyl20/HPDF/pull/22. The repository's `cabal.project` pins it by commit as a
+writes PDF/A-3b with associated files. The changes were merged upstream, with
+fixes and some API changes, in https://github.com/hsyl20/HPDF/pull/26, but
+are not in an HPDF release on Hackage yet, so tramaj-hpdf still builds against
+the fork. The repository's `cabal.project` pins it by commit as a
 `source-repository-package`, so a clean checkout builds as is. A project
 that depends on tramaj-hpdf needs the same stanza in its own
 `cabal.project` (copy it from this repository's).
@@ -51,9 +53,9 @@ that depends on tramaj-hpdf needs the same stanza in its own
 ## Releases
 
 tramaj-hpdf is released as git tags (`tramaj-hpdf-v0.3.0.0` is the latest),
-not on Hackage while the HPDF changes live only in
-https://github.com/lucasdicioccio/HPDF. To depend on it, pin the tag and
-copy the HPDF stanza from this repository's `cabal.project`:
+not on Hackage while no HPDF release there has the changes above. To depend
+on it, pin the tag and copy the HPDF stanza from this repository's
+`cabal.project`:
 
 ```
 source-repository-package
