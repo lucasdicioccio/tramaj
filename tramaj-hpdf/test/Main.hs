@@ -109,7 +109,7 @@ main = hspec $ do
       [m | Para {paraMarker = Just (Inline _ m)} <- nodeBlocks (el "ol" [frag [el "li" [txt "a"], el "li" [txt "b"]], el "li" [txt "c"]])]
         `shouldBe` ["1.", "2.", "3."]
     it "indents nested lists" $
-      [paraIndent p | p@Para {} <- nodeBlocks (el "ul" [el "li" [txt "a", el "ul" [el "li" [txt "b"]]]])]
+      [indent | Para {paraIndent = indent} <- nodeBlocks (el "ul" [el "li" [txt "a", el "ul" [el "li" [txt "b"]]]])]
         `shouldBe` [18, 36]
     it "shows an element's value slot when it has no children" $
       map runs (nodeBlocks (NElement "p" [] (JInt 7) [] Map.empty)) `shouldBe` [[Inline bodyStyle "7"]]

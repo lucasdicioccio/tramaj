@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+Builds with GHC 9.14 (`base` 4.22); tested with 9.10.3 and 9.14.2. The
+output is unchanged.
+
 ## 0.3.0.0 (2026-11-06)
 
 A git-tag release, `tramaj-hpdf-v0.3.0.0`; not on Hackage while the HPDF

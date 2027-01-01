@@ -64,15 +64,28 @@ jobs:
           node tramaj-cli/dist/tramaj-cli.js /tmp/t.tmpl /tmp/t.json
 
   haskell:
-    name: Haskell (tramaj-hs, tramaj-hpdf)
+    name: Haskell (tramaj-hs, tramaj-hpdf), GHC ${{ matrix.ghc }}
     runs-on: ubuntu-latest
+    # 9.8 is the oldest GHC the `base` bounds allow. Each GHC has its own
+    # cabal: 9.14 shares build slots in a way only cabal 3.18 knows, and
+    # cabal 3.18 no longer knows the way of 9.10.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ghc: "9.8.2"
+            cabal: "3.12.1.0"
+          - ghc: "9.10.3"
+            cabal: "3.16.1.0"
+          - ghc: "9.14.2"
+            cabal: "3.18.2.0"
     steps:
       - uses: actions/checkout@v4
 
       - uses: haskell-actions/setup@v2
         with:
-          ghc-version: "9.8.2"
-          cabal-version: "3.12.1.0"
+          ghc-version: ${{ matrix.ghc }}
+          cabal-version: ${{ matrix.cabal }}
 
       - name: Cache cabal store
         uses: actions/cache@v4
@@ -81,7 +94,7 @@ jobs:
             ~/.cabal/packages
             ~/.cabal/store
             dist-newstyle
-          key: ${{ runner.os }}-cabal-${{ hashFiles('**/*.cabal', 'cabal.project') }}
+          key: ${{ runner.os }}-cabal-${{ matrix.ghc }}-${{ hashFiles('**/*.cabal', 'cabal.project') }}
 
       - name: cabal update
         run: cabal update

@@ -496,12 +496,12 @@ layoutPages m spec blocks = finish (foldl' block start blocks)
         let x0 = left + paraIndent p
             ls = breakLines m (paraPre p) (right - x0) [Inline st (replaceUnencodable m st t) | Inline st t <- paraRuns p]
             -- An empty paragraph that carries a marker still takes one line.
-            ls' = if null ls && isJust (paraMarker p) then [Line [] (lineHeight (markerStyle p))] else ls
+            ls' = if null ls && isJust (paraMarker p) then [Line [] (lineHeight markerStyle)] else ls
             c1 = skip (paraBefore p) c
             c2 = foldl' (placeLine x0) c1 (zip [0 :: Int ..] ls')
          in if null ls' then c1 else skip (paraAfter p) c2
         where
-          markerStyle q = maybe bodyStyle (\(Inline st _) -> st) (paraMarker q)
+          markerStyle = maybe bodyStyle (\(Inline st _) -> st) (paraMarker p)
           placeLine x0 c (i, Line frags h) =
             let c' = room h c
                 baseline = curY c' - 0.8 * h

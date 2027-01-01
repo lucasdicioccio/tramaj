@@ -51,7 +51,7 @@ library
     Tramaj.Parser
     Tramaj.Types
   build-depends:
-    , base            >=4.19  && <4.22
+    , base            >=4.19  && <4.23
     , aeson           >=2.2.1 && <2.4
     , containers      >=0.6   && <0.9
     , megaparsec      >=9.5   && <9.9

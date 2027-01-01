@@ -56,7 +56,7 @@ library
     Tramaj.Hpdf.Layout
     Tramaj.Hpdf.Xml
   build-depends:
-    , base        >=4.19 && <4.22
+    , base        >=4.19 && <4.23
     , bytestring  >=0.11 && <0.13
     , containers  >=0.6  && <0.9
     , file-embed  >=0.0.15 && <0.1

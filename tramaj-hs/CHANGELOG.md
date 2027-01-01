@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+Builds with GHC 9.14 (`base` 4.22); tested with 9.10.3 and 9.14.2. No code
+change.
+
 ## 0.5.0.0 (2026-10-24)
 
 **`?shape(key, shape)` allocates a structure of symbols** with one key and
