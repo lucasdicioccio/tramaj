@@ -135,7 +135,8 @@ fine in Haskell.
 ## Building
 
 You need `purs` and `spago` on your `PATH` (e.g.
-`npm install -g purescript spago`), plus GHC and `cabal` for the Haskell package.
+`npm install -g purescript spago`), plus GHC and `cabal` for the Haskell packages
+(tested with GHC 9.10.3 and cabal 3.16, and with GHC 9.14.2 and cabal 3.18).
 
 Anything that **bundles** — the playground and the CLI — also needs `esbuild`,
 which `spago` shells out to and cannot supply itself. It is a devDependency here,
